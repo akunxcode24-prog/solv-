@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLV — Brand Philosophy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap');
+
+  :root {
+    --orange: #FF6B1A;
+    --yellow: #FFA825;
+    --dark: #111111;
+    --mid: #1a1a1a;
+    --card: #161616;
+    --border: #222222;
+    --text: #ffffff;
+    --muted: #555555;
+    --soft: #888888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,107,26,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .icon-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #FF6B1A 0%, #FFA825 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .wordmark {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -2.5px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .wordmark .v {
+    background: linear-gradient(160deg, #FF6B1A, #FFA825);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft);
+    font-weight: 400;
+  }
+
+  /* ─── CONTENT ─── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section {
+    margin-top: 64px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .accent { 
+    background: linear-gradient(160deg, #FF6B1A, #FFA825);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #FF6B1A, #FFA825);
+    border-radius: 4px;
+    margin-bottom: 24px;
+  }
+
+  /* ─── PARAGRAPH ─── */
+  p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #aaaaaa;
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  /* ─── ELEMENT CARDS ─── */
+  .element-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .element-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .element-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(255,107,26,0.15), rgba(255,168,37,0.1));
+    border: 1px solid rgba(255,107,26,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .element-body { flex: 1; }
+
+  .element-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .element-desc {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #777;
+    margin: 0;
+  }
+
+  /* ─── COLOR SECTION ─── */
+  .color-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .color-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .color-swatch {
+    width: 100%;
+    height: 48px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .color-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .color-hex {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .color-meaning {
+    font-size: 12px;
+    color: #666;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  /* ─── QUOTE BLOCK ─── */
+  .quote {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid #FF6B1A;
+    border-radius: 0 14px 14px 0;
+    padding: 24px 28px;
+    margin-top: 32px;
+  }
+
+  .quote-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.6;
+    letter-spacing: -0.3px;
+    margin-bottom: 8px;
+  }
+
+  .quote-sub {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 72px;
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-row">
+    <div class="icon-box">
+      <svg width="36" height="50" viewBox="0 0 36 56" fill="none">
+        <path d="M23 2L5 30H18L13 54L33 22H20L23 2Z" fill="white"/>
+      </svg>
+    </div>
+    <div class="wordmark">SOL<span class="v">V</span></div>
+  </div>
+  <div class="hero-sub">Brand Philosophy</div>
+  <div class="hero-title">Makna di balik identitas visual</div>
+</div>
+
+<div class="container">
+
+  <!-- MAKNA NAMA -->
+  <div class="section">
+    <div class="section-label">01 — Nama</div>
+    <div class="section-title">Apa arti <span class="accent">SOLV</span>?</div>
+    <div class="divider"></div>
+    <p>
+      SOLV berasal dari kata dalam bahasa Inggris <em>"solve"</em> yang berarti memecahkan atau menyelesaikan masalah. Huruf E sengaja dihilangkan agar nama terasa lebih singkat, modern, dan mudah diingat — seperti karakter layanannya yang langsung ke inti masalah tanpa bertele-tele.
+    </p>
+    <p>
+      Nama ini mencerminkan janji utama brand: setiap masalah harian di tempat tinggalmu punya solusi, dan SOLV hadir untuk mewujudkannya dengan cepat dan mudah.
+    </p>
+  </div>
+
+  <!-- ELEMEN LOGO -->
+  <div class="section">
+    <div class="section-label">02 — Elemen Visual</div>
+    <div class="section-title">Filosofi tiap <span class="accent">elemen</span></div>
+    <div class="divider"></div>
+
+    <div class="element-grid">
+
+      <div class="element-card">
+        <div class="element-icon">
+          <svg width="24" height="32" viewBox="0 0 36 56" fill="none">
+            <defs>
+              <linearGradient id="eg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF6B1A"/>
+                <stop offset="100%" stop-color="#FFA825"/>
+              </linearGradient>
+            </defs>
+            <path d="M23 2L5 30H18L13 54L33 22H20L23 2Z" fill="url(#eg1)"/>
+          </svg>
+        </div>
+        <div class="element-body">
+          <div class="element-title">Icon Petir (Lightning Bolt)</div>
+          <p class="element-desc">
+            Petir melambangkan kecepatan, respons instan, dan energi yang selalu siap. Sama seperti petir yang menyambar tanpa jeda, SOLV hadir memberikan bantuan tanpa penundaan. Petir juga menjadi simbol universal untuk "daya" dan "kekuatan" — menggambarkan kemampuan SOLV menangani berbagai jenis masalah sekaligus.
+          </p>
+        </div>
+      </div>
+
+      <div class="element-card">
+        <div class="element-icon" style="font-size:18px;font-weight:900;background:linear-gradient(160deg,rgba(255,107,26,0.15),rgba(255,168,37,0.1));font-family:'Outfit',sans-serif;">
+          <span style="background:linear-gradient(160deg,#FF6B1A,#FFA825);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">V</span>
+        </div>
+        <div class="element-body">
+          <div class="element-title">Huruf V Berwarna Orange</div>
+          <p class="element-desc">
+            Huruf V adalah aksen yang paling menonjol dalam wordmark. V memiliki dua makna sekaligus: <em>Victory</em> (kemenangan atas masalah) dan <em>Value</em> (nilai nyata yang dirasakan pelanggan). Warna orange pada huruf V menjadi titik perhatian pertama mata, sekaligus menegaskan identitas brand yang hangat dan bersemangat.
+          </p>
+        </div>
+      </div>
+
+      <div class="element-card">
+        <div class="element-icon">
+          <div style="width:28px;height:28px;background:linear-gradient(160deg,#FF6B1A,#FFA825);border-radius:8px;"></div>
+        </div>
+        <div class="element-body">
+          <div class="element-title">Rounded Square (Icon Box)</div>
+          <p class="element-desc">
+            Bentuk kotak dengan sudut membulat mencerminkan keseimbangan antara profesionalisme dan keramahan. Tidak terlalu kaku seperti sudut tajam, tidak terlalu santai seperti lingkaran penuh. Bentuk ini juga mengacu pada tampilan app icon modern, memperkuat kesan bahwa SOLV adalah layanan yang bisa diakses kapan saja lewat genggaman tangan.
+          </p>
+        </div>
+      </div>
+
+      <div class="element-card">
+        <div class="element-icon" style="font-size:16px;font-weight:900;color:#fff;font-family:'Outfit',sans-serif;letter-spacing:-1px;">
+          SOL
+        </div>
+        <div class="element-body">
+          <div class="element-title">Huruf SOL Berwarna Putih</div>
+          <p class="element-desc">
+            Warna putih pada huruf SOL melambangkan kejujuran, transparansi, dan kepercayaan. Ini selaras dengan nilai brand SOLV yang mengutamakan harga terbuka dan proses yang jelas tanpa biaya tersembunyi. Putih juga memberikan kontras bersih terhadap latar gelap sehingga logo mudah terbaca di berbagai medium.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WARNA -->
+  <div class="section">
+    <div class="section-label">03 — Warna</div>
+    <div class="section-title">Makna <span class="accent">palet warna</span></div>
+    <div class="divider"></div>
+
+    <div class="color-row">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FF6B1A;"></div>
+        <div class="color-name">Energetic Orange</div>
+        <div class="color-hex">#FF6B1A</div>
+        <div class="color-meaning">Semangat, kehangatan, dan aksi nyata. Warna yang mengundang kepercayaan sekaligus mendorong pengguna untuk segera bertindak.</div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FFA825;"></div>
+        <div class="color-name">Warm Amber</div>
+        <div class="color-hex">#FFA825</div>
+        <div class="color-meaning">Kegembiraan, optimisme, dan rasa aman. Sentuhan kuning hangat memberi kesan ramah dan mudah didekati.</div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#111111;border:1px solid #2a2a2a;"></div>
+        <div class="color-name">Deep Black</div>
+        <div class="color-hex">#111111</div>
+        <div class="color-meaning">Profesional, serius, dan terpercaya. Menjadi fondasi kuat yang membuat warna aksen tampil lebih hidup dan berkarakter.</div>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;font-size:13.5px;color:#666;">
+      Kombinasi gradasi orange ke kuning amber dipilih secara sengaja agar tidak terlalu mencolok namun tetap berkarakter. Gradasi yang lembut ini mencerminkan transisi dari <em>masalah</em> menuju <em>solusi</em> — dari titik gelap menuju cahaya.
+    </p>
+  </div>
+
+  <!-- BRAND PROMISE -->
+  <div class="section">
+    <div class="section-label">04 — Karakter Brand</div>
+    <div class="section-title">Apa yang <span class="accent">SOLV</span> wakili?</div>
+    <div class="divider"></div>
+    <p>
+      Logo SOLV dirancang sesederhana mungkin bukan tanpa alasan. Kesederhanaan visual adalah cerminan langsung dari pengalaman yang ingin dihadirkan kepada pengguna: tidak rumit, tidak berbelit, langsung beres.
+    </p>
+    <p>
+      Setiap elemen logo dipilih untuk menyampaikan satu pesan yang konsisten: <strong style="color:#fff">SOLV ada saat kamu butuh, dan masalahmu selesai sebelum sempat menjadi beban.</strong>
+    </p>
+
+    <div class="quote">
+      <div class="quote-text">
+        "Masalah datang tiba-tiba. Solusi harusnya juga begitu."
+      </div>
+      <div class="quote-sub">Brand Manifesto — SOLV</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>SOLV — Bantuan Serba Bisa &nbsp;·&nbsp; Brand Identity 2025</p>
+  </div>
+
+</div>
+</body>
+</html>
